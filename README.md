@@ -23,6 +23,7 @@ git clone https://github.com/lumia-msm8974/bandit-manifests
 (cd frameworks/opt/net/wifi && git am ../../../../bandit-manifests/lineageos-18.1/patches/frameworks/opt/net/wifi/*.patch)
 (cd packages/apps/Updater && git am ../../../bandit-manifests/lineageos-18.1/patches/packages/apps/Updater/*.patch)
 (cd build/make && git am ../../bandit-manifests/lineageos-18.1/patches/build/make/*.patch)
+(cd hardware/qcom-caf/msm8974/audio && git am ../../../../bandit-manifests/lineageos-18.1/patches/hardware/qcom-caf/msm8974/audio/*.patch)
 ```
 
 - `frameworks/base/0001`: SystemUI builds one `ThumbnailData` per task snapshot (recents).
@@ -46,6 +47,8 @@ git clone https://github.com/lumia-msm8974/bandit-manifests
   resumes by itself after 10 s, only on Wi-Fi or Ethernet (up to 5 resumes in a row that get no data, and up to 10
   minutes of waiting for Wi-Fi). Without it a download stalled for good when the router moved the phone to the other
   band, until the user paused and resumed it.
+- `hardware/qcom-caf/msm8974/audio/0001`: the audio HAL checks once which of the four digital microphones work and gives
+  the place of a deaf one to a working one. Needed by the four microphone paths of the device tree.
 - `build/make/0001`: `BOARD_OTA_PACKAGE_CERTIFICATE` signs the update package with its own certificate, so the apps can
   use private keys while the package stays on the test key that the older builds accept.
 - `packages/apps/Camera2/0001`: back camera video mode in the settings, shown only on bandit: Standard, 1080p at
